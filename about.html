@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TAMAELEVATORINDONESIA | Tentang Kami</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Font: Poppins & Playfair Display -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* CSS VARIABLES (KONSISTEN) */
+      :root {
+        --primary-color: #d4af37;
+        --bg-color: #050505;
+        --bg-secondary: #0f0f0f;
+        --card-bg: #141414;
+        --text-color: #e0e0e0;
+        --text-muted: #a0a0a0;
+        --border-color: #2a2a2a;
+        --transition: all 0.3s ease;
+        --font-heading: "Playfair Display", serif;
+        --font-body: "Poppins", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: var(--font-body);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+      .section-padding {
+        padding: 60px 0;
+      }
+      h2,
+      h3 {
+        font-family: var(--font-heading);
+        color: #fff;
+      }
+
+      /* --- HEADER & NAVIGATION (DISAMAKAN DENGAN INDEX) --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: var(--transition);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+
+      /* Styling Logo Dari Index */
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Gambar Logo */
+      .logo img {
+        height: 35px;
+        width: auto;
+        display: block;
+      }
+
+      /* Styling Teks Logo */
+      .logo-text {
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Warna Teks Logo */
+      .brand-gold {
+        color: var(--primary-color); /* Emas */
+      }
+
+      .brand-white {
+        color: #fff; /* Putih */
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        color: #fff; /* Default Putih */
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary-color);
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: #fff;
+      }
+
+      /* --- PAGE HEADER --- */
+      .page-header {
+        height: 35vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("img/bgab.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 80px;
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+        z-index: 1;
+      }
+      .page-header h1 {
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        color: #fff;
+        text-align: center;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      /* --- ABOUT CONTENT (PROFIL) --- */
+      #profil {
+        background:
+          linear-gradient(rgba(5, 5, 5, 0.9), rgba(5, 5, 5, 0.9)),
+          url("img/bggal2.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+        z-index: 1;
+      }
+
+      #profil .container,
+      #profil .about-grid {
+        position: relative;
+        z-index: 2;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Rasio 50:50 */
+        gap: 30px;
+        align-items: center;
+      }
+      .about-img img {
+        border-radius: 2px;
+        box-shadow: 15px 15px 0 rgba(212, 175, 55, 0.2);
+        border: 1px solid var(--border-color);
+        height: 350px;
+        width: 100%;
+        object-fit: cover;
+      }
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: #fff;
+      }
+      .about-text p {
+        color: var(--text-muted);
+        margin-bottom: 10px;
+        text-align: justify;
+        font-size: 0.95rem;
+      }
+
+      /* --- VISI, MISI, NILAI --- */
+      .vm-section {
+        margin-top: 0; /* DARI 30px DIHAPUS AGAR MENEMPEL */
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        background:
+          linear-gradient(rgba(5, 5, 5, 0.92), rgba(5, 5, 5, 0.92)),
+          url("img/bgcon2.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+        z-index: 1;
+      }
+
+      .vm-section .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .vm-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+      .vm-card {
+        background: rgba(20, 20, 20, 0.8);
+        padding: 25px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+      }
+      .vm-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--primary-color);
+        border-bottom: 2px solid var(--primary-color);
+        display: inline-block;
+        padding-bottom: 5px;
+      }
+      .vm-card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+      .vm-card ol {
+        list-style: none;
+        counter-reset: my-counter;
+      }
+      .vm-card ol li {
+        counter-increment: my-counter;
+        margin-bottom: 10px;
+        position: relative;
+        padding-left: 30px;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+      .vm-card ol li::before {
+        content: counter(my-counter);
+        position: absolute;
+        left: 0;
+        top: 2px;
+        width: 22px;
+        height: 22px;
+        background-color: var(--primary-color);
+        color: #000;
+        border-radius: 50%;
+        font-weight: bold;
+        text-align: center;
+        line-height: 22px;
+        font-size: 0.75rem;
+      }
+
+      /* VALUES SECTION */
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+      }
+      .value-item {
+        text-align: center;
+        padding: 15px;
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+      .value-item:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-3px);
+      }
+      .value-item i {
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        margin-bottom: 10px;
+      }
+      .value-item h4 {
+        color: #fff;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .value-item p {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      .values-title {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .values-title h3 {
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        color: #fff;
+        position: relative;
+        display: inline-block;
+      }
+      .values-title h3::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: var(--primary-color);
+        margin: 10px auto 0;
+      }
+
+      /* --- FOOTER (SAMAKAN DENGAN INDEX) --- */
+      footer {
+        background-color: #000;
+        padding: 50px 0 20px;
+        border-top: 1px solid var(--border-color);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+      .footer-col h4 {
+        color: #fff;
+        margin-bottom: 15px;
+        font-size: 1rem;
+        text-transform: uppercase;
+        position: relative;
+        display: inline-block;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+      .footer-col h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 30px;
+        height: 2px;
+        background-color: var(--primary-color);
+      }
+      .footer-col p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+        line-height: 1.5;
+      }
+      .footer-links li {
+        margin-bottom: 8px;
+      }
+      .footer-links a {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        transition: var(--transition);
+      }
+      .footer-links a:hover {
+        color: var(--primary-color);
+        padding-left: 8px;
+      }
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+      .social-links a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        transition: var(--transition);
+        border-radius: 50%;
+      }
+      .social-links a:hover {
+        background-color: var(--primary-color);
+        color: #000;
+        border-color: var(--primary-color);
+        transform: translateY(-3px);
+      }
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #666;
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 768px) {
+        .logo img {
+          height: 28px;
+        }
+        .logo-text {
+          font-size: 0.9rem;
+        }
+        .hamburger {
+          display: block;
+        }
+        .nav-links {
+          position: absolute;
+          top: 80px;
+          right: -100%;
+          width: 100%;
+          background-color: #000;
+          flex-direction: column;
+          align-items: center;
+          padding: 30px 0;
+          transition: 0.4s;
+          border-bottom: 1px solid var(--border-color);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        .nav-links.active {
+          right: 0;
+        }
+        .about-grid,
+        .vm-grid {
+          grid-template-columns: 1fr;
+        }
+        .page-header h1 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGASI (SAMA PERSIS DENGAN INDEX) -->
+    <header id="header">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">
+          <!-- GAMBAR LOGO + TEKS (SAMA DENGAN INDEX) -->
+          <img src="img/logo.png" alt="Logo" />
+          <span class="logo-text">
+            <span class="brand-gold">TAMA ELEVATOR</span>
+            <span class="brand-white">INDONESIA</span>
+          </span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="about.html" class="active">Tentang</a></li>
+          <li><a href="services.html">Layanan</a></li>
+          <li><a href="projects.html">Proyek</a></li>
+          <li><a href="index.html#contact">Kontak</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-header">
+      <h1>Tentang Kami</h1>
+    </div>
+
+    <!-- SECTION 1: PROFIL PERUSAHAAN -->
+    <section class="section-padding" id="profil">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img">
+            <!-- FOTO MENGGUNAKAN lift.png -->
+            <img src="img/lift.png" alt="About Us" />
+          </div>
+          <div class="about-text">
+            <h3>Profil Perusahaan</h3>
+            <p>
+              <strong>TAMA ELEVATOR INDONESIA</strong> Adalah sebuah Perusahaan
+              swasta nasional yang bergerak dalam bidang pabrikasi dan supplier
+              berbagai mesin industry dan suku cadangnya.
+            </p>
+            <p>
+              TAMA ELEVATOR INDONESIA didirikan pada tahun 2015 dengan komitmen
+              menjadi mitra terpercaya di bidang elevator dan mesin industri.
+              Berbasis di Jakarta, kami menyediakan solusi transportasi vertikal
+              dan peralatan industri berkualitas tinggi untuk berbagai sektor,
+              antara lain perkantoran, pusat perbelanjaan, hotel, rumah sakit,
+              pabrik, dan gedung komersial.
+            </p>
+            <p>
+              Dengan tekad untuk maju dan berkembang menjadi yang terbaik
+              dibidangnya, kami selalu memberikan inovasi yang terbaik untuk
+              kepuasan konsumen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VISI, MISI & NILAI -->
+    <section class="section-padding vm-section">
+      <div class="container">
+        <!-- Visi & Misi Grid -->
+        <div class="vm-grid">
+          <!-- Visi -->
+          <div class="vm-card">
+            <h3>Visi</h3>
+            <p>
+              Menjadi perusahaan penyedia elevator dan mesin industri terkemuka
+              di Indonesia yang unggul dalam inovasi & keselamatan.
+            </p>
+          </div>
+
+          <!-- Misi -->
+          <div class="vm-card">
+            <h3>Misi</h3>
+            <ol>
+              <li>
+                Menawarkan produk elevator dan mesin industri dengan teknologi
+                mutakhir, andal, dan ramah lingkungan.
+              </li>
+              <li>
+                Memberikan layanan instalasi, perawatan, dan perbaikan
+                bersertifikat yang cepat dan profesional.
+              </li>
+              <li>
+                Membangun kemitraan jangka panjang berdasarkan kepercayaan,
+                transparansi, dan komitmen mutu.
+              </li>
+              <li>
+                Meningkatkan kapabilitas sumber daya manusia melalui pelatihan
+                dan sertifikasi berkelanjutan.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Nilai-Nilai Perusahaan -->
+        <div class="values-title">
+          <h3>Nilai-Nilai Perusahaan</h3>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-item">
+            <i class="fas fa-user-tie"></i>
+            <h4>Profesionalisme</h4>
+            <p>Menjalankan setiap proyek dengan standar tinggi.</p>
+          </div>
+          <div class="value-item">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Keselamatan</h4>
+            <p>Mengutamakan aspek keamanan.</p>
+          </div>
+          <div class="value-item">
+            <i class="fas fa-check-double"></i>
+            <h4>Keandalan</h4>
+            <p>Menjamin performa mesin.</p>
+          </div>
+          <div class="value-item">
+            <i class="fas fa-lightbulb"></i>
+            <h4>Inovasi</h4>
+            <p>Terus beradaptasi dengan teknologi.</p>
+          </div>
+          <div class="value-item">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h4>Kepuasan</h4>
+            <p>Menempatkan kebutuhan klien prioritas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (SAMA DENGAN INDEX) -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4 style="color: var(--primary-color)">TAMA ELEVATOR INDONESIA</h4>
+            <p style="margin-top: 15px">
+              Penyedia solusi transportasi vertikal terpercaya di Indonesia,
+              mengutamakan keselamatan, estetika, dan inovasi teknologi.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Tautan Cepat</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="about.html">Tentang Kami</a></li>
+              <li><a href="services.html">Layanan</a></li>
+              <li><a href="projects.html">Portofolio</a></li>
+              <li><a href="index.html#contact">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul class="footer-links">
+              <li><a href="#">Lift Penumpang</a></li>
+              <li><a href="#">Lift Barang</a></li>
+              <li><a href="#">Eskalator</a></li>
+              <li><a href="#">Home Lift</a></li>
+              <li><a href="#">Sparepart</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Ikuti Kami</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2023 TAMAELEVATORINDONESIA. Hak Cipta Dilindungi
+            Undang-Undang.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPT (SUDAH DIPERBAHARUI) -->
+    <script>
+      // --- 1. Mobile Menu Logic ---
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+      const header = document.getElementById("header");
+
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          navLinks.classList.toggle("active");
+          const icon = hamburger.querySelector("i");
+          if (icon.classList.contains("fa-bars")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+          } else {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          }
+        });
+
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            const icon = hamburger.querySelector("i");
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          });
+        });
+      }
+
+      // --- 2. Scroll Effect (Header Shadow Only) ---
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          header.style.boxShadow = "0 4px 20px rgba(0,0,0,0.5)";
+        } else {
+          header.style.boxShadow = "none";
+        }
+      });
+    </script>
+  </body>
+</html>

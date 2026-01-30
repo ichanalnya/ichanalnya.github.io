@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TAMAELEVATORINDONESIA | Galeri Proyek</title>
+
+    <!-- Font Awesome & Fonts -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary-color: #d4af37;
+        --bg-color: #050505;
+        --bg-secondary: #0f0f0f;
+        --card-bg: #141414;
+        --text-color: #e0e0e0;
+        --text-muted: #a0a0a0;
+        --border-color: #2a2a2a;
+        --transition: all 0.3s ease;
+        --font-heading: "Playfair Display", serif;
+        --font-body: "Poppins", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font-body);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      ul {
+        list-style: none;
+      }
+      li {
+        list-style: none;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+      .section-padding {
+        padding: 60px 0;
+      }
+      .text-center {
+        text-align: center;
+      }
+
+      /* --- HEADER & NAVIGATION (DISAMAKAN DENGAN INDEX) --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: var(--transition);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+
+      /* Styling Logo Dari Index */
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Gambar Logo */
+      .logo img {
+        height: 35px;
+        width: auto;
+        display: block;
+      }
+
+      /* Styling Teks Logo */
+      .logo-text {
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Warna Teks Logo */
+      .brand-gold {
+        color: var(--primary-color); /* Emas */
+      }
+
+      .brand-white {
+        color: #fff; /* Putih */
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: var(--transition);
+        position: relative;
+        color: #fff;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary-color);
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: #fff;
+      }
+
+      /* --- PAGE HEADER --- */
+      .page-header {
+        height: 35vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 80px;
+        border-bottom: 1px solid var(--border-color);
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("img/bgad.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+        z-index: 1;
+      }
+      .page-header h1 {
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        color: #fff;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      /* --- FILTER BUTTONS --- */
+      .filter-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+      .filter-btn {
+        padding: 10px 20px;
+        border: 1px solid var(--border-color);
+        background: transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: var(--transition);
+        border-radius: 50px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 500;
+      }
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--primary-color);
+        color: #000;
+        border-color: var(--primary-color);
+        transform: translateY(-2px);
+      }
+
+      /* --- PROJECT GRID --- */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 15px;
+      }
+      .project-item {
+        position: relative;
+        height: 280px;
+        overflow: hidden;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      .project-item.hide {
+        display: none;
+        animation: fadeOut 0.3s ease;
+      }
+      .project-item.show {
+        display: block;
+        animation: fadeIn 0.5s ease forwards;
+      }
+
+      .project-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 20px;
+        opacity: 0;
+        transition: var(--transition);
+      }
+      .project-item:hover img {
+        transform: scale(1.1);
+      }
+      .project-item:hover .project-overlay {
+        opacity: 1;
+      }
+      .project-overlay h4 {
+        font-family: var(--font-heading);
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+        transform: translateY(20px);
+        transition: var(--transition);
+        line-height: 1.3;
+      }
+      .project-overlay p {
+        color: #fff;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transform: translateY(20px);
+        transition: var(--transition);
+        transition-delay: 0.1s;
+      }
+      .project-item:hover .project-overlay h4,
+      .project-item:hover .project-overlay p {
+        transform: translateY(0);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+      }
+
+      /* --- CLIENT LIST SECTION --- */
+      .client-list-section {
+        margin-top: 50px;
+        padding: 40px 0;
+        background-color: var(--bg-secondary);
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .client-list-section h3 {
+        text-align: center;
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        color: #fff;
+        margin-bottom: 20px;
+        margin-top: 0;
+      }
+
+      .client-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 10px;
+      }
+
+      .client-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 5px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        transition: var(--transition);
+      }
+
+      .client-item i {
+        color: var(--primary-color);
+        margin-top: 3px;
+        font-size: 0.6rem;
+      }
+
+      .client-item:hover {
+        color: var(--primary-color);
+        transform: translateX(5px);
+      }
+
+      /* --- FOOTER (SAMAKAN DENGAN INDEX) --- */
+      footer {
+        background-color: #000;
+        padding: 50px 0 20px;
+        border-top: 1px solid var(--border-color);
+        margin-top: 50px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+      .footer-col h4 {
+        color: #fff;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .footer-col h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 30px;
+        height: 2px;
+        background-color: var(--primary-color);
+      }
+      .footer-col p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+        line-height: 1.5;
+      }
+      .footer-links li {
+        margin-bottom: 8px;
+      }
+      .footer-links a {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        transition: var(--transition);
+      }
+      .footer-links a:hover {
+        color: var(--primary-color);
+        padding-left: 8px;
+      }
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+      .social-links a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        transition: var(--transition);
+        border-radius: 50%;
+      }
+      .social-links a:hover {
+        background-color: var(--primary-color);
+        color: #000;
+        border-color: var(--primary-color);
+        transform: translateY(-3px);
+      }
+      .copyright {
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 20px;
+        color: #666;
+        font-size: 0.8rem;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 768px) {
+        .logo img {
+          height: 28px;
+        }
+        .logo-text {
+          font-size: 0.9rem;
+        }
+        .hamburger {
+          display: block;
+        }
+        .nav-links {
+          position: absolute;
+          top: 80px;
+          right: -100%;
+          width: 100%;
+          background-color: #000;
+          flex-direction: column;
+          align-items: center;
+          padding: 30px 0;
+          transition: 0.4s;
+          border-bottom: 1px solid var(--border-color);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        .nav-links.active {
+          right: 0;
+        }
+        .page-header h1 {
+          font-size: 2rem;
+        }
+        .filter-container {
+          gap: 8px;
+        }
+        .filter-btn {
+          padding: 8px 16px;
+          font-size: 0.75rem;
+        }
+        .client-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGASI (DISAMAKAN DENGAN INDEX) -->
+    <header id="header">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">
+          <!-- GAMBAR LOGO + TEKS (SAMA DENGAN INDEX) -->
+          <img src="img/logo.png" alt="Logo" />
+          <span class="logo-text">
+            <span class="brand-gold">TAMA ELEVATOR</span>
+            <span class="brand-white">INDONESIA</span>
+          </span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="services.html">Layanan</a></li>
+          <li><a href="projects.html" class="active">Proyek</a></li>
+          <li><a href="index.html#contact">Kontak</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+      </div>
+    </header>
+
+    <div class="page-header">
+      <h1>Galeri Proyek</h1>
+    </div>
+
+    <section class="section-padding">
+      <div class="container">
+        <!-- FILTER BUTTONS -->
+        <div class="filter-container">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="lift">Lift Penumpang</button>
+          <button class="filter-btn" data-filter="cargo">Lift Cargo</button>
+          <button class="filter-btn" data-filter="crane">Overhead Crane</button>
+          <button class="filter-btn" data-filter="conveyor">Conveyor</button>
+          <button class="filter-btn" data-filter="dumbwaiter">
+            Dumbwaiters
+          </button>
+          <!-- BUTTON LAINNYA DIHAPUS -->
+        </div>
+
+        <!-- PROJECT GRID -->
+        <div class="projects-grid">
+          <!-- CATEGORY: LIFT PENUMPANG (6 Photos) -->
+          <div class="project-item show" data-category="lift">
+            <img src="img/l1.jpg" alt="Lift Penumpang 1" />
+            <div class="project-overlay">
+              <h4>Project Resto Giant Panda, Cisarua (Taman Safari)</h4>
+              <p>Passenger Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="lift">
+            <img src="img/l2.jpg" alt="Lift Penumpang 2" />
+            <div class="project-overlay">
+              <h4>PT. Pangan Lestari, Cikarang</h4>
+              <p>Passenger Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="lift">
+            <img src="img/l3.jpg" alt="Lift Penumpang 3" />
+            <div class="project-overlay">
+              <h4>PT Mokko Moga Jaya, Cengkareng</h4>
+              <p>Passenger Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="lift">
+            <img src="img/l4.jpg" alt="Lift Penumpang 4" />
+            <div class="project-overlay">
+              <h4>Project Homypad (Dwi Naga),Tanggerang</h4>
+              <p>Passenger Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="lift">
+            <img src="img/l5.jpg" alt="Lift Penumpang 5" />
+            <div class="project-overlay">
+              <h4>Pergudangan Sedayu Bizpark, Tanggerang</h4>
+              <p>Passenger Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="lift">
+            <img src="img/l6.jpg" alt="Lift Penumpang 6" />
+            <div class="project-overlay">
+              <h4>Project Pramestha Resort Town (Café), Bandung</h4>
+              <p>Passenger Lift</p>
+            </div>
+          </div>
+
+          <!-- CATEGORY: LIFT CARGO (5 Photos) -->
+          <div class="project-item show" data-category="cargo">
+            <img src="img/lc1.jpg" alt="Lift Cargo 1" />
+            <div class="project-overlay">
+              <h4>PT. SHARP Semiconductor Indonesia, Karawang</h4>
+              <p>Cargo Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="cargo">
+            <img src="img/lc2.jpg" alt="Lift Cargo 2" />
+            <div class="project-overlay">
+              <h4>PT. Adis, Balaraja</h4>
+              <p>Cargo Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="cargo">
+            <img src="img/lc3.jpg" alt="Lift Cargo 3" />
+            <div class="project-overlay">
+              <h4>PT. Pungkook Indonesia One, Purwodadi</h4>
+              <p>Cargo Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="cargo">
+            <img src="img/lc4.jpg" alt="Lift Cargo 4" />
+            <div class="project-overlay">
+              <h4>PT. Swift, Bekasi</h4>
+              <p>Cargo Lift</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="cargo">
+            <img src="img/lc5.jpg" alt="Lift Cargo 5" />
+            <div class="project-overlay">
+              <h4>PT. MAP, Cileungsi</h4>
+              <p>Cargo Lift</p>
+            </div>
+          </div>
+
+          <!-- CATEGORY: OVERHEAD CRANE (6 Photos) -->
+          <div class="project-item show" data-category="crane">
+            <img src="img/oc1.jpg" alt="Overhead Crane 1" />
+            <div class="project-overlay">
+              <h4>PT. Amerta Indah Otsuka (Pocari Sweat), Sukabumi</h4>
+              <p>Overhead Crane</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="crane">
+            <img src="img/oc2.jpg" alt="Overhead Crane 2" />
+            <div class="project-overlay">
+              <h4>PT. Amerta Indah Otsuka (Pocari Sweat), Sukabumi</h4>
+              <p>Overhead Crane</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="crane">
+            <img src="img/oc3.jpg" alt="Overhead Crane 3" />
+            <div class="project-overlay">
+              <h4>Project PT. PLTA, Bengkulu</h4>
+              <p>Overhead Crane</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="crane">
+            <img src="img/oc4.jpg" alt="Overhead Crane 4" />
+            <div class="project-overlay">
+              <h4>Project PT. PLTA, Bengkulu</h4>
+              <p>Overhead Crane</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="crane">
+            <img src="img/oc5.jpg" alt="Overhead Crane 5" />
+            <div class="project-overlay">
+              <h4>Project PT KMS WINA, Bitung</h4>
+              <p>Overhead Crane</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="crane">
+            <img src="img/oc6.jpg" alt="Overhead Crane 6" />
+            <div class="project-overlay">
+              <h4>Project EJIP, Cikarang</h4>
+              <p>Overhead Crane</p>
+            </div>
+          </div>
+
+          <!-- CATEGORY: CONVEYOR (4 Photos) -->
+          <div class="project-item show" data-category="conveyor">
+            <img src="img/c1.jpg" alt="Conveyor 1" />
+            <div class="project-overlay">
+              <h4>PT. Indofood Sukses Makmur, Tbk.</h4>
+              <p>Conveyor System</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="conveyor">
+            <img src="img/c2.jpg" alt="Conveyor 2" />
+            <div class="project-overlay">
+              <h4>PT. Indofood Sukses Makmur, Tbk.</h4>
+              <p>Conveyor System</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="conveyor">
+            <img src="img/c3.jpg" alt="Conveyor 3" />
+            <div class="project-overlay">
+              <h4>PT. Indofood Sukses Makmur, Tbk.</h4>
+              <p>Conveyor System</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="conveyor">
+            <img src="img/c4.jpg" alt="Conveyor 4" />
+            <div class="project-overlay">
+              <h4>PT. Mayora Indah, Tbk.</h4>
+              <p>Conveyor System</p>
+            </div>
+          </div>
+
+          <!-- CATEGORY: DUMBWAITERS (3 Photos) -->
+          <div class="project-item show" data-category="dumbwaiter">
+            <img src="img/d1.jpg" alt="Dumbwaiter 1" />
+            <div class="project-overlay">
+              <h4>Red Samurai Cafe, Jl. Tirtayasa, Jakarta Selatan</h4>
+              <p>Dumbwaiter</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="dumbwaiter">
+            <img src="img/d2.jpg" alt="Dumbwaiter 2" />
+            <div class="project-overlay">
+              <h4>Café Remaja Pantai Indah Kapuk</h4>
+              <p>Dumbwaiter</p>
+            </div>
+          </div>
+          <div class="project-item show" data-category="dumbwaiter">
+            <img src="img/d3.jpg" alt="Dumbwaiter 3" />
+            <div class="project-overlay">
+              <h4>Rumah Tinggal Bpk Richard, Karawaci</h4>
+              <p>Dumbwaiter</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLIENT LIST SECTION (FULL LIST) -->
+        <section class="client-list-section">
+          <div class="container">
+            <h3>Klien & Partner Kami</h3>
+            <div class="client-grid">
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Abadi Nusa
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Amerta Indah Otsuka
+                (Pocari Sweet)
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Bawaslu Gedung
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Hippo Power Bank
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Asian Accessory Motorcyle
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Aneka Cipta Engineering
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Arthalima Tatagraha
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Artindo Prima Graha
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> CV. Citra Mandiri Chemichal
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Dwi Muti Graha Elektrindo
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Dynaplast
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> GBI Betlehem Cengkareng
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Griya Idaman Sejahtera
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Hospi Medika Indonesia
+                Putra
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Inti Prakasa Sejati
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Ilufa Jaya Samarinda
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Ilufa Megah
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Intergrasta
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Kencana Anugrah Pratama
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Sharft Semiconductor
+                Indonesia
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Shibataya Engineering
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Spanset
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Sumber Harapan Abadi
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> TB. Farindo Jaya
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Tirta Jaya Prima Duri
+                Kepa
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Toa Paint Indonesia
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Tri Jaya Motor
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Triasa Teknik Indonesia
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Wahana Makmur Sejati
+                (Honda Motor)
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Resto Giant Panda
+                (Puncak)
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Rice Bowl
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Restourant Al Jazeerah
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Brizola Restaurant
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Tembaga Mulia Semanan
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Market City
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Lazada
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Shopee
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Zalora
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> MR. DIY
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Data Center DTP
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Swift Logistic Solution
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Tiga Sakti
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Baju Kertas
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Krama Yudha Tiga Berlian
+                Motors (KTB Pulogadung)
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> All Fresh
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Adis
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Mitra Adi Perkasa
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Kemenkes
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> PT. Internal Tekstil Grup
+                (Bandung)
+              </div>
+              <div class="client-item">
+                <i class="fas fa-caret-right"></i> Dll.
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- END CLIENT LIST SECTION -->
+
+        <div class="text-center" style="margin-top: 40px">
+          <a href="index.html" class="filter-btn">Kembali ke Beranda</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (DISAMAKAN DENGAN INDEX) -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4 style="color: var(--primary-color)">TAMA ELEVATOR INDONESIA</h4>
+            <p style="margin-top: 15px">
+              Penyedia solusi transportasi vertikal terpercaya di Indonesia,
+              mengutamakan keselamatan, estetika, dan inovasi teknologi.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Tautan Cepat</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="about.html">Tentang Kami</a></li>
+              <li><a href="services.html">Layanan</a></li>
+              <li><a href="projects.html">Portofolio</a></li>
+              <li><a href="index.html#contact">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul class="footer-links">
+              <li><a href="#">Lift Penumpang</a></li>
+              <li><a href="#">Lift Barang</a></li>
+              <li><a href="#">Eskalator</a></li>
+              <li><a href="#">Home Lift</a></li>
+              <li><a href="#">Sparepart</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Ikuti Kami</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2023 TAMAELEVATORINDONESIA. Hak Cipta Dilindungi
+            Undang-Undang.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPT (SUDAH DIPERBAHARUI) -->
+    <script>
+      // --- 1. Mobile Menu Logic ---
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+      const header = document.getElementById("header");
+
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          navLinks.classList.toggle("active");
+          const icon = hamburger.querySelector("i");
+          icon.classList.toggle("fa-bars");
+          icon.classList.add("fa-times");
+        });
+
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            const icon = hamburger.querySelector("i");
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          });
+        });
+      }
+
+      // --- 2. Scroll Effect (Header Shadow) ---
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          header.style.boxShadow = "0 4px 20px rgba(0,0,0,0.5)";
+        } else {
+          header.style.boxShadow = "none";
+        }
+      });
+
+      // --- 3. Filter Functionality ---
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectItems = document.querySelectorAll(".project-item");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // Remove active class from all buttons
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          // Add active class to clicked button
+          btn.classList.add("active");
+
+          const filterValue = btn.getAttribute("data-filter");
+
+          projectItems.forEach((item) => {
+            // Reset animation
+            item.classList.remove("show");
+
+            if (
+              filterValue === "all" ||
+              item.getAttribute("data-category") === filterValue
+            ) {
+              item.classList.remove("hide");
+              // Slight delay to allow hide animation to finish if needed,
+              // but for responsive feel, we show immediately
+              setTimeout(() => {
+                item.classList.add("show");
+              }, 10);
+            } else {
+              item.classList.add("hide");
+              item.classList.remove("show");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

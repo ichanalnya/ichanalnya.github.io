@@ -1,0 +1,1687 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TAMAELEVATORINDONESIA | Solusi Transportasi Vertikal Premium</title>
+
+    <!-- Font Awesome & Fonts -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Font Family: Poppins & Playfair Display -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary-color: #d4af37; /* Emas Mewah */
+        --primary-hover: #f9d868;
+        --bg-color: #050505; /* Hitam Pekat */
+        --bg-secondary: #0f0f0f;
+        --card-bg: #141414;
+        --text-color: #e0e0e0;
+        --text-muted: #a0a0a0;
+        --border-color: #2a2a2a;
+        --transition: all 0.3s ease;
+        --font-heading: "Playfair Display", serif;
+        --font-body: "Poppins", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      .section-padding {
+        padding: 60px 0;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .section-title {
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        color: #fff;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: var(--primary-color);
+        margin: 10px auto 0;
+      }
+
+      .section-subtitle {
+        color: var(--text-muted);
+        margin-bottom: 2.5rem;
+        font-size: 1rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* --- ANIMATION REVEAL --- */
+      .reveal {
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 1s ease-out;
+      }
+      .reveal.js-reveal-hidden {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- BUTTONS --- */
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--primary-color);
+        color: #000;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid var(--primary-color);
+        transition: var(--transition);
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+
+      .btn:hover {
+        background-color: transparent;
+        color: var(--primary-color);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary-color);
+        color: #000;
+      }
+
+      /* --- HEADER & NAVIGATION --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: var(--transition);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Gambar Logo Diperkecil */
+      .logo img {
+        height: 35px;
+        width: auto;
+        display: block;
+      }
+
+      /* Styling Teks Logo - LEBIH BESAR & WARNA TERPISAH */
+      .logo-text {
+        font-family: var(--font-heading);
+        font-size: 1.1rem; /* Ukuran font diperbesar */
+        font-weight: 700;
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Warna Teks Logo */
+      .brand-gold {
+        color: var(--primary-color); /* Emas */
+      }
+
+      .brand-white {
+        color: #fff; /* Putih */
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary-color);
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: #fff;
+      }
+
+      /* --- HERO SECTION --- */
+      .hero {
+        height: 90vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+          url("img/bgh.jpg"); /* BACKGROUND DIGANTI MENJADI bgh.jpg */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-top: 80px;
+        position: relative;
+      }
+
+      .hero-content h1 {
+        font-family: var(--font-heading);
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        color: #fff;
+      }
+
+      .hero-content h1 span {
+        color: var(--primary-color);
+        display: block;
+        font-size: 1rem;
+        font-family: var(--font-body);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        color: #fff;
+        opacity: 0.8;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+        margin-bottom: 30px;
+        color: #ccc;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        font-weight: 300;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      /* --- TENTANG KAMI --- */
+      #about {
+        background-image:
+          linear-gradient(rgba(5, 5, 5, 0.9), rgba(5, 5, 5, 0.92)),
+          url("img/bgten.jpg"); /* BACKGROUND DIGANTI MENJADI bgten.jpg */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+        z-index: 1;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .about-img {
+        position: relative;
+      }
+
+      .about-img img {
+        border-radius: 2px;
+        box-shadow: 15px 15px 0 rgba(212, 175, 55, 0.1);
+        border: 1px solid var(--border-color);
+        filter: grayscale(30%);
+        transition: var(--transition);
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+      }
+
+      .about-img:hover img {
+        filter: grayscale(0%);
+        transform: translate(-5px, -5px);
+        box-shadow: 20px 20px 0 var(--primary-color);
+      }
+
+      .about-text h3 {
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: #fff;
+      }
+
+      .about-text p {
+        margin-bottom: 15px;
+        color: var(--text-muted);
+        font-weight: 300;
+        text-align: justify;
+        font-size: 0.95rem;
+      }
+
+      .stats {
+        display: flex;
+        gap: 30px;
+        margin-top: 25px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 20px;
+      }
+
+      .stat-item h4 {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+        line-height: 1;
+      }
+
+      .stat-item p {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 0;
+      }
+
+      /* --- SERVICES --- */
+      .services {
+        background-color: var(--bg-secondary);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .service-card {
+        background-color: var(--card-bg);
+        padding: 30px 20px;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--primary-color),
+          transparent
+        );
+        transform: translateX(-100%);
+        transition: var(--transition);
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(212, 175, 55, 0.3);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      .service-card:hover::before {
+        transform: translateX(0);
+      }
+
+      .service-icon {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+      }
+
+      .service-card h3 {
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: #fff;
+      }
+
+      .service-card p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      /* --- PROJECT GALLERY --- */
+      #projects {
+        background-image:
+          linear-gradient(rgba(5, 5, 5, 0.92), rgba(5, 5, 5, 0.92)),
+          url("img/bggal.jpg"); /* BACKGROUND DIGANTI MENJADI bggal.jpg */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+        z-index: 1;
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .project-card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: var(--transition);
+        height: 100%;
+        min-height: 480px; /* Min-height ditambah agar muat spesifikasi lengkap */
+      }
+
+      .project-card:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      .project-img-wrapper {
+        flex: none;
+        height: 280px; /* Tinggi foto diperbesar sesuai request */
+        overflow: hidden;
+        position: relative;
+      }
+
+      .project-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+
+      .project-card:hover .project-img-wrapper img {
+        transform: scale(1.1);
+      }
+
+      .project-info {
+        flex: 1;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .project-info h4 {
+        font-family: var(--font-heading);
+        color: var(--primary-color);
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+        line-height: 1.2;
+      }
+
+      .project-info .location {
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .spec-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .spec-item {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+
+      .spec-label {
+        font-weight: 600;
+        color: #888;
+        font-size: 0.65rem;
+      }
+
+      .spec-value {
+        color: #ccc;
+        font-weight: 500;
+      }
+
+      /* --- FEATURES --- */
+      .features {
+        background-image:
+          linear-gradient(rgba(5, 5, 5, 0.92), rgba(5, 5, 5, 0.92)),
+          url("img/bgnilai.jpg"); /* BACKGROUND DIGANTI MENJADI bgnilai.jpg */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+        z-index: 1;
+      }
+
+      .features-wrapper {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+      }
+
+      .feature-box {
+        text-align: center;
+        max-width: 200px;
+      }
+
+      .feature-box i {
+        width: 60px;
+        height: 60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+        padding: 0;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 50%;
+        transition: var(--transition);
+        background: rgba(212, 175, 55, 0.05);
+      }
+
+      .feature-box:hover i {
+        background-color: var(--primary-color);
+        color: #000;
+        transform: scale(1.1);
+      }
+
+      .feature-box h4 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .feature-box p {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1.4;
+      }
+
+      /* --- CONTACT --- */
+      #contact {
+        background-image:
+          linear-gradient(rgba(5, 5, 5, 0.92), rgba(5, 5, 5, 0.92)),
+          url("img/bgcon.jpg"); /* BACKGROUND DIGANTI MENJADI bgcon.jpg */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+        z-index: 1;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .contact-info {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border: 1px solid var(--border-color);
+      }
+
+      .info-item {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .info-item i {
+        font-size: 1.1rem;
+        color: var(--primary-color);
+        margin-top: 4px;
+      }
+
+      .info-item h5 {
+        font-size: 0.95rem;
+        color: #fff;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+
+      .info-item p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      .contact-form-wrapper {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border: 1px solid var(--border-color);
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 12px;
+        background-color: rgba(20, 20, 20, 0.8);
+        border: 1px solid var(--border-color);
+        color: #fff;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        outline: none;
+        transition: var(--transition);
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: var(--primary-color);
+        background-color: rgba(20, 20, 20, 1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        height: 120px;
+      }
+
+      select option {
+        background-color: var(--bg-color);
+        color: #fff;
+      }
+
+      /* Toast */
+      #toast {
+        visibility: hidden;
+        min-width: 250px;
+        background-color: var(--primary-color);
+        color: #000;
+        text-align: center;
+        border-radius: 4px;
+        padding: 16px;
+        position: fixed;
+        z-index: 2000;
+        right: 30px;
+        bottom: 30px;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        transform: translateY(100px);
+        transition:
+          transform 0.3s ease-in-out,
+          visibility 0.3s;
+      }
+
+      #toast.show {
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #000;
+        padding: 50px 0 20px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .footer-col h4 {
+        color: #fff;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .footer-col h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 30px;
+        height: 2px;
+        background-color: var(--primary-color);
+      }
+
+      .footer-col p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+        line-height: 1.5;
+      }
+
+      .footer-links li {
+        margin-bottom: 8px;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--primary-color);
+        padding-left: 8px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-links a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        transition: var(--transition);
+        border-radius: 50%;
+      }
+
+      .social-links a:hover {
+        background-color: var(--primary-color);
+        color: #000;
+        border-color: var(--primary-color);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #666;
+        font-size: 0.8rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .portfolio-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 992px) {
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-img {
+          margin-bottom: 30px;
+          order: -1;
+        }
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .logo img {
+          height: 28px;
+        }
+        .logo-text {
+          font-size: 0.9rem; /* Font disesuaikan di mobile */
+        }
+        .hamburger {
+          display: block;
+        }
+        .nav-links {
+          position: absolute;
+          top: 80px;
+          right: -100%;
+          width: 100%;
+          background-color: #000;
+          flex-direction: column;
+          align-items: center;
+          padding: 30px 0;
+          transition: 0.4s ease;
+          border-bottom: 1px solid var(--border-color);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        .nav-links.active {
+          right: 0;
+        }
+        .hero-content h1 {
+          font-size: 2rem;
+        }
+        .section-title {
+          font-size: 1.8rem;
+        }
+        .hero-buttons {
+          flex-direction: column;
+        }
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+        .stats {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 20px;
+        }
+        .about-img img {
+          height: 250px;
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+        .project-img-wrapper {
+          height: 250px; /* Tinggi foto di mobile disesuaikan */
+        }
+        .contact-info {
+          order: 1;
+        }
+        .contact-form-wrapper {
+          order: 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGASI -->
+    <header id="header">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">
+          <!-- GAMBAR LOGO (DIPERKECIL) + TEKS (EMAS & PUTIH) -->
+          <img src="img/logo.png" alt="Logo" />
+          <span class="logo-text">
+            <span class="brand-gold">TAMA ELEVATOR</span>
+            <span class="brand-white">INDONESIA</span>
+          </span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Beranda</a></li>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="projects.html">Proyek</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container hero-content reveal">
+        <h1>
+          <span>Welcome to Tama Elevator</span>
+          Mengangkat Standar<br />Kenyamanan Vertikal
+        </h1>
+        <p>
+          TAMA ELEVATOR INDONESIA: Solusi pabrikasi, supplier, dan mesin
+          industri terpercaya sejak 2015.
+        </p>
+        <div class="hero-buttons">
+          <a href="projects.html" class="btn">Lihat Portofolio</a>
+          <a href="#contact" class="btn btn-outline">Hubungi Kami</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG KAMI -->
+    <section class="section-padding" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img reveal">
+            <!-- FOTO DIGANTI MENJADI img/lift.png -->
+            <img src="img/lift.png" alt="Tentang Tama Elevator" />
+          </div>
+          <div class="about-text reveal">
+            <h3>Tentang TAMA ELEVATOR</h3>
+            <p>
+              <strong>TAMA ELEVATOR INDONESIA</strong> Adalah sebuah Perusahaan
+              swasta nasional yang bergerak dalam bidang pabrikasi dan supplier
+              berbagai mesin industry dan suku cadangnya.
+            </p>
+            <p>
+              Didirikan pada tahun 2015 dengan komitmen menjadi mitra
+              terpercaya, kami berbasis di Jakarta dan menyediakan solusi
+              transportasi vertikal serta peralatan industri berkualitas tinggi.
+            </p>
+            <p>
+              Dengan tekad untuk maju dan berkembang menjadi yang terbaik, kami
+              selalu memberikan inovasi yang terbaik untuk kepuasan konsumen.
+            </p>
+
+            <a href="about.html" class="read-more">
+              Lihat Visi & Misi <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <div class="stats">
+              <div class="stat-item">
+                <h4>50+</h4>
+                <p>Proyek Selesai</p>
+              </div>
+              <div class="stat-item">
+                <h4>24/7</h4>
+                <p>Layanan</p>
+              </div>
+              <div class="stat-item">
+                <h4>100%</h4>
+                <p>Kualitas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section class="section-padding services" id="services">
+      <div class="container">
+        <div class="text-center reveal">
+          <h2 class="section-title">Layanan Kami</h2>
+          <p class="section-subtitle">
+            Solusi konstruksi mekanikal dan distribusi suku cadang terintegrasi.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <i class="fas fa-hard-hat service-icon"></i>
+            <h3>Contractor Services</h3>
+            <p>
+              Jasa instalasi mechanical untuk Lift, Over Head Crane, Conveyor,
+              dan layanan Sipil Engineering profesional.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <i class="fas fa-boxes service-icon"></i>
+            <h3>Distributor Trade</h3>
+            <p>
+              Pengadaan sparepart lift, aksesoris OHC, conveyor, dan supply
+              electrical/mechanical lainnya.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <i class="fas fa-cogs service-icon"></i>
+            <h3>Maintenance & Repair</h3>
+            <p>
+              Layanan perawatan rutin, perbaikan, dan modernisasi mesin untuk
+              operasional optimal dan aman.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center reveal" style="margin-top: 30px">
+          <a href="services.html" class="btn btn-outline">Lainnya</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK / PORTOFOLIO -->
+    <section class="section-padding" id="projects">
+      <div class="container">
+        <div class="text-center reveal">
+          <h2 class="section-title">Galeri Proyek</h2>
+          <p class="section-subtitle">
+            Jejak karya kami dalam membangun konektivitas vertikal.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- ITEM 1 -->
+          <div class="project-card reveal">
+            <div class="project-img-wrapper">
+              <img src="img/g1.jpg" alt="Proyek 1" />
+            </div>
+            <div class="project-info">
+              <h4>LIFT CARGO 2 TON</h4>
+              <p class="location">
+                <i class="fas fa-map-marker-alt"></i> PT. Pungkok Indonesia,
+                Purwodadi
+              </p>
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas Hoist:</span>
+                  <span class="spec-value">2 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas SWL:</span>
+                  <span class="spec-value">1,5 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jumlah Lantai:</span>
+                  <span class="spec-value">2 Lantai</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jenis Pintu:</span>
+                  <span class="spec-value">Harmonica Manual</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Merk Hoist:</span>
+                  <span class="spec-value">Wiereropa Hoist Mitsubishi</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Made in:</span>
+                  <span class="spec-value">Japan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 2 -->
+          <div class="project-card reveal">
+            <div class="project-img-wrapper">
+              <img src="img/g2.jpg" alt="Proyek 2" />
+            </div>
+            <div class="project-info">
+              <h4>LIFT CARGO 1 TON</h4>
+              <p class="location">
+                <i class="fas fa-map-marker-alt"></i> PT. Sumber Mas Autorindo,
+                Cakung
+              </p>
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas Hoist:</span>
+                  <span class="spec-value">1 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas SWL:</span>
+                  <span class="spec-value">0,5 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jumlah Lantai:</span>
+                  <span class="spec-value">2 Lantai</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jenis Pintu:</span>
+                  <span class="spec-value"
+                    >Sangkar Harmonica, Lantai Butterfly</span
+                  >
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Merk Hoist:</span>
+                  <span class="spec-value">Chain Hoist Nitchi MH-5</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Made in:</span>
+                  <span class="spec-value">Japan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 3 -->
+          <div class="project-card reveal">
+            <div class="project-img-wrapper">
+              <img src="img/g3.jpg" alt="Proyek 3" />
+            </div>
+            <div class="project-info">
+              <h4>LIFT CARGO 2 TON</h4>
+              <p class="location">
+                <i class="fas fa-map-marker-alt"></i> PT. Asumarcht Indonesia,
+                Karawang
+              </p>
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas Hoist:</span>
+                  <span class="spec-value">2 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas SWL:</span>
+                  <span class="spec-value">1,5 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jumlah Lantai:</span>
+                  <span class="spec-value">2 Lantai</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jenis Pintu:</span>
+                  <span class="spec-value">Harmonica Manual</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Merk Hoist:</span>
+                  <span class="spec-value">Chain Hoist Hitachi 2F(H)</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Made in:</span>
+                  <span class="spec-value">Japan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 4 -->
+          <div class="project-card reveal">
+            <div class="project-img-wrapper">
+              <img src="img/g4.jpg" alt="Proyek 4" />
+            </div>
+            <div class="project-info">
+              <h4>LIFT CARGO 2 TON</h4>
+              <p class="location">
+                <i class="fas fa-map-marker-alt"></i> PT. Arthalima, Cikarang
+              </p>
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas Hoist:</span>
+                  <span class="spec-value">2 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas SWL:</span>
+                  <span class="spec-value">1,5 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jumlah Lantai:</span>
+                  <span class="spec-value">2 Lantai</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jenis Pintu:</span>
+                  <span class="spec-value">Harmonica Manual</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Merk Hoist:</span>
+                  <span class="spec-value">Chain Hoist Nitchi MH-5</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Made in:</span>
+                  <span class="spec-value">Japan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 5 -->
+          <div class="project-card reveal">
+            <div class="project-img-wrapper">
+              <img src="img/g5.jpg" alt="Proyek 5" />
+            </div>
+            <div class="project-info">
+              <h4>LIFT CARGO 5 TON</h4>
+              <p class="location">
+                <i class="fas fa-map-marker-alt"></i> PT. Toa Paint Indonesia,
+                Cikupa
+              </p>
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas Hoist:</span>
+                  <span class="spec-value">5 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas SWL:</span>
+                  <span class="spec-value">4 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jumlah Lantai:</span>
+                  <span class="spec-value">3 Lantai</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jenis Pintu:</span>
+                  <span class="spec-value">Rolling Door Otomatis</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Merk Hoist:</span>
+                  <span class="spec-value">Wiereropa Hoist Mitsubishi</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Made in:</span>
+                  <span class="spec-value">Japan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 6 -->
+          <div class="project-card reveal">
+            <div class="project-img-wrapper">
+              <img src="img/g6.jpg" alt="Proyek 6" />
+            </div>
+            <div class="project-info">
+              <h4>LIFT CARGO 1 TON</h4>
+              <p class="location">
+                <i class="fas fa-map-marker-alt"></i> PT. Honda Lock Indonesia,
+                Cikarang
+              </p>
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas Hoist:</span>
+                  <span class="spec-value">1 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas SWL:</span>
+                  <span class="spec-value">0,5 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jumlah Lantai:</span>
+                  <span class="spec-value">2 Lantai</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jenis Pintu:</span>
+                  <span class="spec-value">Harmonica Manual</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Merk Hoist:</span>
+                  <span class="spec-value">Chain Hoist Nitchi MH-5</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Made in:</span>
+                  <span class="spec-value">Japan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 7 -->
+          <div class="project-card reveal">
+            <div class="project-img-wrapper">
+              <img src="img/g7.jpg" alt="Proyek 7" />
+            </div>
+            <div class="project-info">
+              <h4>LIFT CARGO 3 TON</h4>
+              <p class="location">
+                <i class="fas fa-map-marker-alt"></i> PT. Wahana Honda, Cikarang
+              </p>
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas Hoist:</span>
+                  <span class="spec-value">3 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas SWL:</span>
+                  <span class="spec-value">2 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jumlah Lantai:</span>
+                  <span class="spec-value">5 Lantai</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jenis Pintu:</span>
+                  <span class="spec-value">Harmonica Manual</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Merk Hoist:</span>
+                  <span class="spec-value">Wiereropa Hoist Mitsubishi</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Made in:</span>
+                  <span class="spec-value">Japan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 8 -->
+          <div class="project-card reveal">
+            <div class="project-img-wrapper">
+              <img src="img/g8.jpg" alt="Proyek 8" />
+            </div>
+            <div class="project-info">
+              <h4>LIFT CARGO 3 TON</h4>
+              <p class="location">
+                <i class="fas fa-map-marker-alt"></i> Gudang LAZADA Fase 3,
+                Cikarang
+              </p>
+              <div class="spec-list">
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas Hoist:</span>
+                  <span class="spec-value">3 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kapasitas SWL:</span>
+                  <span class="spec-value">2 TON</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jumlah Lantai:</span>
+                  <span class="spec-value">4 Lantai</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Jenis Pintu:</span>
+                  <span class="spec-value">Harmonica Manual</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Merk Hoist:</span>
+                  <span class="spec-value">Chain Hoist Nitchi MH-5</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Made in:</span>
+                  <span class="spec-value">Japan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center reveal" style="margin-top: 30px">
+          <a href="projects.html" class="btn btn-outline">Lihat Semua Proyek</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES / NILAI-NILAI PERUSAHAAN -->
+    <section class="section-padding features">
+      <div class="container">
+        <div class="text-center reveal">
+          <h2 class="section-title">Nilai-Nilai Kami</h2>
+          <p class="section-subtitle">
+            Landasan kami dalam memberikan pelayanan terbaik.
+          </p>
+        </div>
+        <div class="features-wrapper">
+          <div class="feature-box reveal">
+            <i class="fas fa-user-tie"></i>
+            <h4>Profesional</h4>
+            <p>Standar tinggi.</p>
+          </div>
+          <div class="feature-box reveal">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Keselamatan</h4>
+            <p>Aman utama.</p>
+          </div>
+          <div class="feature-box reveal">
+            <i class="fas fa-cogs"></i>
+            <h4>Keandalan</h4>
+            <p>Performa mesin.</p>
+          </div>
+          <div class="feature-box reveal">
+            <i class="fas fa-lightbulb"></i>
+            <h4>Inovasi</h4>
+            <p>Teknologi baru.</p>
+          </div>
+          <div class="feature-box reveal">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h4>Kepuasan</h4>
+            <p>Prioritas Anda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section-padding" id="contact">
+      <div class="container">
+        <div class="text-center reveal">
+          <h2 class="section-title">Hubungi Kami</h2>
+          <p class="section-subtitle">
+            Konsultasikan kebutuhan lift Anda bersama tim ahli kami.
+          </p>
+        </div>
+
+        <div class="contact-container reveal">
+          <!-- INFO KONTAK -->
+          <div class="contact-info">
+            <h3
+              style="
+                font-family: var(--font-heading);
+                color: #fff;
+                margin-bottom: 20px;
+              "
+            >
+              Informasi Kontak
+            </h3>
+
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <h5>Kantor Pusat</h5>
+                <p>
+                  Jl. Raya Kresek RT 01 / RW 03 Kel. Duri Kosambi, Kec.
+                  Cengkareng, Jakarta Barat
+                </p>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <h5>Telepon & WhatsApp</h5>
+                <p>+62 8788 8853 788 (Satrio)</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <h5>Email</h5>
+                <p>tamaelevatorindonesia@gmail.com</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORM KONTAK -->
+          <div class="contact-form-wrapper">
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <input type="text" placeholder="Nama Lengkap" required />
+              </div>
+              <div class="form-group">
+                <input type="email" placeholder="Alamat Email" required />
+              </div>
+              <div class="form-group">
+                <select required>
+                  <option value="" disabled selected>
+                    Pilih Kategori Layanan
+                  </option>
+                  <option value="instalasi">Instalasi Baru</option>
+                  <option value="maintenance">Perawatan / Maintenance</option>
+                  <option value="modernisasi">Modernisasi</option>
+                  <option value="lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea
+                  placeholder="Pesan atau Detail Proyek Anda"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn">Kirim Pesan</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4 style="color: var(--primary-color)">TAMA ELEVATOR INDONESIA</h4>
+            <p style="margin-top: 15px">
+              Penyedia solusi transportasi vertikal terpercaya di Indonesia,
+              mengutamakan keselamatan, estetika, dan inovasi teknologi.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Tautan Cepat</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Beranda</a></li>
+              <li><a href="#about">Tentang Kami</a></li>
+              <li><a href="#services">Layanan</a></li>
+              <li><a href="#projects">Portofolio</a></li>
+              <li><a href="#contact">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul class="footer-links">
+              <li><a href="#">Lift Penumpang</a></li>
+              <li><a href="#">Lift Barang</a></li>
+              <li><a href="#">Eskalator</a></li>
+              <li><a href="#">Home Lift</a></li>
+              <li><a href="#">Sparepart</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Ikuti Kami</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2023 TAMAELEVATORINDONESIA. Hak Cipta Dilindungi
+            Undang-Undang.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION UI -->
+    <div id="toast">
+      Pesan Anda berhasil dikirim! Kami akan segera menghubungi Anda.
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+      // --- 1. Mobile Menu Logic ---
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+      const header = document.getElementById("header");
+
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          navLinks.classList.toggle("active");
+          const icon = hamburger.querySelector("i");
+          if (icon.classList.contains("fa-bars")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+          } else {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          }
+        });
+
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            const icon = hamburger.querySelector("i");
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          });
+        });
+      }
+
+      // --- 2. Scroll Effect & Active Link Highlighting ---
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          header.style.boxShadow = "0 4px 20px rgba(0,0,0,0.5)";
+        } else {
+          header.style.boxShadow = "none";
+        }
+
+        let current = "";
+        const sections = document.querySelectorAll("section");
+
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          if (pageYOffset >= sectionTop - 150) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        document.querySelectorAll(".nav-links a").forEach((a) => {
+          a.classList.remove("active");
+          if (a.getAttribute("href").includes(current)) {
+            a.classList.add("active");
+          }
+        });
+      });
+
+      // --- 3. Scroll Reveal Animation ---
+      const revealElements = document.querySelectorAll(".reveal");
+
+      revealElements.forEach((el) => {
+        el.classList.add("js-reveal-hidden");
+        el.classList.remove("reveal");
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove("js-reveal-hidden");
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        {
+          root: null,
+          threshold: 0.15,
+        },
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      setTimeout(() => {
+        document.querySelectorAll(".js-reveal-hidden").forEach((el) => {
+          el.classList.remove("js-reveal-hidden");
+          el.classList.add("active");
+        });
+      }, 2000);
+
+      // --- 4. Contact Form Handling ---
+      const contactForm = document.getElementById("contactForm");
+      const toast = document.getElementById("toast");
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const btn = contactForm.querySelector("button");
+          const originalText = btn.innerText;
+
+          btn.innerText = "Mengirim...";
+          btn.disabled = true;
+
+          setTimeout(() => {
+            showToast();
+            contactForm.reset();
+            btn.innerText = originalText;
+            btn.disabled = false;
+          }, 1500);
+        });
+      }
+
+      function showToast() {
+        toast.className = "show";
+        setTimeout(function () {
+          toast.className = toast.className.replace("show", "");
+        }, 4000);
+      }
+    </script>
+  </body>
+</html>
